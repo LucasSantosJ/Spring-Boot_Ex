@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "nome": "Paracetamol",
+    "preco": 10.00,
+    "quantEstoque": 50
+  },
+  {
+    "id": 2,
+    "nome": "Dipirona",
+    "preco": 5.00,
+    "quantEstoque": 100
+  }
+]
