@@ -1,0 +1,18 @@
+{
+  "properties": [
+    {
+      "name": "server.servlet.error.include-stacktrace",
+      "type": "java.lang.String",
+      "description": "Description for server.servlet.error.include-stacktrace."
+    },
+    {
+      "name": "server.servlet.tomcat.threads.max",
+      "type": "java.lang.String",
+      "description": "Description for server.servlet.tomcat.threads.max."
+    },
+    {
+      "name": "spring.application.threads.virtual.enabled",
+      "type": "java.lang.String",
+      "description": "Description for spring.application.threads.virtual.enabled."
+    }
+  ] }

@@ -1,19 +1,17 @@
 package com.farmacia.repository;
 import com.farmacia.domain.Producer;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
+@RequiredArgsConstructor
+@Log4j2
 public class ProducerRepository {
 
     private final ProducerData producerData;
-
-    @Autowired
-    public ProducerRepository(ProducerData producerData) {
-       this.producerData = producerData;
-    }
 
     public List<Producer> findAll(){
        return producerData.getProducers();

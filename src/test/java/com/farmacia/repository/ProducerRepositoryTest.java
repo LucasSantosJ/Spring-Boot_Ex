@@ -1,5 +1,6 @@
 package com.farmacia.repository;
 
+import com.farmacia.commons.ProducerUtils;
 import com.farmacia.domain.Producer;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.*;
@@ -10,7 +11,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 
@@ -24,14 +24,13 @@ class ProducerRepositoryTest {
     @Mock
     private ProducerData producerData;
 
-    private final List<Producer> producerList = new ArrayList<>();
+    private List<Producer> producerList;
+    @InjectMocks
+    private ProducerUtils producerUtils;
 
     @BeforeEach
     void init() {
-        var ritalina = Producer.builder().id(1L).nome("ritalina").dataCadastro(LocalDateTime.now()).quantEstoque(Integer.bitCount(50)).preco(BigDecimal.valueOf(50.00)).build();
-        var rivotril = Producer.builder().id(2L).nome("rivotril").dataCadastro(LocalDateTime.now()).quantEstoque(Integer.bitCount(20)).preco(BigDecimal.valueOf(10.00)).build();
-
-        producerList.addAll(List.of(ritalina, rivotril));
+        producerList = producerUtils.newProducerList();
     }
 
     @Test
@@ -83,7 +82,7 @@ class ProducerRepositoryTest {
     void save_CreatesProducer() {
         BDDMockito.when(producerData.getProducers()).thenReturn(producerList);
 
-        var producerToSave = Producer.builder().id(99L).preco(BigDecimal.valueOf(10.00)).quantEstoque(20).nome("Ritalina Generica").build();
+        var producerToSave = Producer.builder().id(99L).preco(BigDecimal.valueOf(10.00)).quantEstoque(20).nome("Ritalina Generica").dataCadastro(LocalDateTime.now()).build();
         var producer = repository.save(producerToSave);
 
         Assertions.assertThat(producer).isEqualTo(producerToSave).hasNoNullFieldsOrProperties();

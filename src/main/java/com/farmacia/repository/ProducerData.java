@@ -1,11 +1,13 @@
 package com.farmacia.repository;
 import com.farmacia.domain.Producer;
+import lombok.Getter;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 @Component
 public class ProducerData {
 
@@ -17,9 +19,5 @@ public class ProducerData {
         producers.addAll(List.of(ritalina, rivotril));
     }
 
-
-    public List<Producer> getProducers() {
-        return producers;
-    }
 
 }
