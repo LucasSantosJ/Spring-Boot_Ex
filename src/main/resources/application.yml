@@ -2,25 +2,35 @@ spring:
   profiles:
     active: mysql
   application:
-    name: farmacia
-    threads:
-       :
-         enabled: true
+    name: publicacoes
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
 
 logging:
   level:
-    com.farmacia: debug
+    com.publicacoes: debug
+
 server:
   servlet:
     context-path: /
-    error:
-      include-stacktrace: on_param
-    tomcat:
-      threads:
-        max: 20
+  error:
+    include-stacktrace: on_param
+  tomcat:
+    threads:
+      max: 20
 
-database:
-  url: ${DB_URL:localhost}:${DB_PORT:3006}
-  username: ${LOCAL_USERNAME:LUCAS}
-  password: ${LOCAL_PASSWORD:1234}
-
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: jdbc:mysql://localhost:3306/publicacoes_db?createDatabaseIfNotExist=true
+    username: root
+    password: "#14031998lL"
+    driver-class-name: com.mysql.cj.jdbc.Driver

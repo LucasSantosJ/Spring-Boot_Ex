@@ -1,0 +1,7 @@
+{
+  "username": "newUser",
+  "name": "New User",
+  "email": "new@test.com",
+  "password": "password123",
+  "biography": "A new user bio."
+}
